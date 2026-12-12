@@ -102,7 +102,7 @@ class GitCredentialHelperMasterSourceTest {
         assertTrue(source.configTemplate().isPresent());
         assertEquals(
                 "git-credential:helper-name?url=protocol://host/path",
-                source.configTemplate().get());
+                source.configTemplate().orElseThrow());
     }
 
     @Test
