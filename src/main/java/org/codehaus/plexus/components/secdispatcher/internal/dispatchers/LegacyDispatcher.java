@@ -24,6 +24,8 @@ import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
 
 import java.io.InputStream;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.InvalidAlgorithmParameterException;
@@ -166,7 +168,7 @@ public class LegacyDispatcher implements Dispatcher, DispatcherMeta {
     }
 
     private static final class LegacyCipher {
-        private static final String STRING_ENCODING = "UTF8";
+        private static final Charset STRING_ENCODING = StandardCharsets.UTF_8;
         private static final int SPICE_SIZE = 16;
         private static final int SALT_SIZE = 8;
         private static final String DIGEST_ALG = "SHA-256";

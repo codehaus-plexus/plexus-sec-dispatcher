@@ -78,7 +78,7 @@ public class MasterDispatcher implements Dispatcher, DispatcherMeta {
                                         Field.Builder b =
                                                 Field.builder(e.getKey()).description(m.description());
                                         if (m.configTemplate().isPresent()) {
-                                            b.defaultValue(m.configTemplate().get());
+                                            b.defaultValue(m.configTemplate().orElseThrow());
                                         }
                                         return b.build();
                                     } else {
