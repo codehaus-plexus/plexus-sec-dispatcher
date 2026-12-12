@@ -27,10 +27,10 @@ import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 import org.codehaus.plexus.components.secdispatcher.MasterSourceMeta;
@@ -82,7 +82,7 @@ public final class OnePasswordCliMasterSource extends PrefixMasterSourceSupport 
         HashMap<SecDispatcher.ValidationResponse.Level, List<String>> report = new HashMap<>();
         boolean isValid = false;
         try {
-            execute1PasswordCli(Collections.singleton("--version"), 2);
+            execute1PasswordCli(Set.of("--version"), 2);
             try {
                 execute1PasswordCli(Arrays.asList("read", transformed, "--no-newline"), 30);
                 report.put(

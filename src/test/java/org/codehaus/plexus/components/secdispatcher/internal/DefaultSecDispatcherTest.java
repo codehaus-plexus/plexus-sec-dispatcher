@@ -17,7 +17,6 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -91,13 +90,13 @@ class DefaultSecDispatcherTest {
 
     @Test
     void masterSourceLookupWithEnvDecrypt() throws Exception {
-        saveSec("masterSourceLookup", Collections.emptyMap());
+        saveSec("masterSourceLookup", Map.of());
         assertDecrypted("{[name=masterSourceLookup,version=something]env:MASTER_PASSWORD}", "masterPw");
     }
 
     @Test
     void masterSourceLookupWithSystemPropertyDecrypt() throws Exception {
-        saveSec("masterSourceLookup", Collections.emptyMap());
+        saveSec("masterSourceLookup", Map.of());
         assertDecrypted("{[name=masterSourceLookup,version=something]system-property:masterPassword}", "masterPw");
     }
 
