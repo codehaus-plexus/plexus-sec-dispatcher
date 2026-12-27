@@ -1,6 +1,6 @@
 # AGENTS.md for plexus-sec-dispatcher
 
-The [Codehaus Plexus contributing guide](https://github.com/codehaus-plexus/.github/blob/master/CONTRIBUTING.md) covers the build, formatting, compatibility and pull requests. In short: one concern per pull request, a bug fix carries a test that fails without it, ask on the issue before changing public API, and report vulnerabilities privately. This file adds only what is easy to miss here.
+Follow the [Plexus guide](https://github.com/codehaus-plexus/.github/blob/master/CONTRIBUTING.md). Keep one concern per PR. Show the failing and passing regression test. Discuss public API changes on the issue first. Report vulnerabilities privately.
 
 - Component names are user data. Encrypted values and settings files contain the `@Named` name of the dispatcher, cipher and password source, as in `{[name=master,cipher=AES/GCM/NoPadding,version=4.0]...}`. Never rename one; add a new name beside it.
 - The salt and IV lengths, iteration count and key size in `AESGCMNoPadding` are not stored in the encrypted value, so changing one makes existing values unreadable. The cipher tests decrypt only what they have just encrypted and do not catch this. Add a new cipher instead.
