@@ -45,5 +45,7 @@ Java 17 or later for `4.x`.
 
 ## Contributing
 
+See [AGENTS.md](AGENTS.md) for component names that existing settings files depend on.
+
 See [CONTRIBUTING.md](https://github.com/codehaus-plexus/.github/blob/master/CONTRIBUTING.md). In short:
 `mvn verify` builds, and run `mvn spotless:apply` before pushing or CI will fail on formatting.
