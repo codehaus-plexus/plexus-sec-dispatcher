@@ -21,7 +21,7 @@ import java.nio.file.Path;
 import org.codehaus.plexus.components.secdispatcher.model.Config;
 import org.codehaus.plexus.components.secdispatcher.model.ConfigProperty;
 import org.codehaus.plexus.components.secdispatcher.model.SettingsSecurity;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -37,30 +37,17 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  */
 class SecUtilTest {
-    String _confName = "cname";
-    String _propName = "pname";
-    String _propVal = "pval";
-
-    private void saveSec(String defaultDispatcher) throws IOException {
-        saveSec("./target/sec.xml", defaultDispatcher);
-    }
-
-    private void saveSec(String path, String defaultDispatcher) throws IOException {
+    private void saveSec(Path path) throws IOException {
         SettingsSecurity sec = new SettingsSecurity();
-        sec.setDefaultDispatcher(defaultDispatcher);
+        sec.setDefaultDispatcher("magic:mighty");
         ConfigProperty cp = new ConfigProperty();
-        cp.setName(_propName);
-        cp.setValue(_propVal);
+        cp.setName("pname");
+        cp.setValue("pval");
         Config conf = new Config();
-        conf.setName(_confName);
+        conf.setName("cname");
         conf.addProperty(cp);
         sec.addConfiguration(conf);
-        SecUtil.write(Path.of(path), sec, false);
-    }
-
-    @BeforeEach
-    void prepare() throws IOException {
-        saveSec("magic:mighty");
+        SecUtil.write(path, sec, false);
     }
 
     private void assertConfig(SettingsSecurity config) {
@@ -72,14 +59,13 @@ class SecUtilTest {
 
     @ParameterizedTest
     @ValueSource(booleans = {false, true})
-    void readWrite(boolean doBackup) throws Exception {
-        Path path = Path.of("./target/sec.xml");
+    void readWrite(boolean doBackup, @TempDir Path directory) throws Exception {
+        Path path = directory.resolve("sec.xml");
+        saveSec(path);
         SettingsSecurity config = SecUtil.read(path);
         assertConfig(config);
         SecUtil.write(path, config, doBackup);
         assertTrue(Files.exists(path));
-        if (doBackup) {
-            assertTrue(Files.exists(path.getParent().resolve(path.getFileName() + ".bak")));
-        }
+        assertEquals(doBackup, Files.exists(directory.resolve("sec.xml.bak")));
     }
 }
